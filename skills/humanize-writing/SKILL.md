@@ -24,6 +24,16 @@ The goal is a suspicious human reader, not a detector score. Modern detectors ar
 
 Check every one. They cluster; one hit is style, three is a diagnosis.
 
+Some tells separate AI from human writing far better than others. In 16,000 labeled academic, news and blog texts (human vs GPT-4o, GPT-4o-mini, Llama 3 70B), these were the strongest, so check them first:
+
+- Hollow -ing tails (", highlighting…", ", ensuring…"): 25% of AI texts, under 1% of human ones.
+- Brochure tone and significance flourishes ("vibrant," "commitment to," "plays a pivotal role").
+- Uniform sentence length: 70% of AI texts, 13% of human ones.
+- AI-era vocabulary in clusters: 74% vs 18%.
+- "Not just X but Y" and the negation-reveal.
+
+Some others fired as often or more on human writing in that data, so treat a single hit as weak evidence: metadiscourse ("in other words"), register tics (land, ship, surface), "No X. No Y." lists, and verdict intensifiers.
+
 **Punctuation and rhythm**
 - Em dashes, especially several per page doing different jobs. Replace with a period, comma, colon, or parentheses. A spaced double hyphen ( -- ) is the same tell.
 - Clipped fragment pairs for rhythm: "Fast. Simple." A person picks one idea and builds it out.
@@ -44,6 +54,14 @@ Check every one. They cluster; one hit is style, three is a diagnosis.
 - Cute metaphors doing work a plain word could do: "house rules," "north star," "secret sauce."
 - Synonym cycling: "the company… the firm… the organization" for one thing. Pick a name and repeat it.
 - Wrap-up paragraphs that restate what was just said ("In summary," "Overall," "Ultimately"). End on the last new fact.
+- Faux-insight setups: "What most people get wrong," "Here's what nobody tells you," "the part everyone misses." Cut the setup; make the claim.
+- Colon reveals: a noun phrase, a colon, then a lowercase payoff. "The best part: it learns." Write the plain sentence. Colons are for lists, labels, and quotes.
+- Metadiscourse: lines that tell the reader how to read. "That last part matters more than it sounds," "The key point is," "As you can see," "In other words." Delete, or replace with the fact that shows it.
+- Rhetorical setups and self-answered questions: "What if I told you," "Plot twist," "Why? Because…" Make the point.
+- Negative listing: "Not a database. Not a queue. A cache." Say what it is.
+- Dramatic fragmentation: "We shipped it. And it worked. And nobody noticed." Use complete sentences.
+- Fake-profound kickers: a closing aphorism or metaphor that restates the point. Delete it and end on the last concrete sentence; don't polish it into a better kicker.
+- Empty phrases: "at the end of the day," "when it comes to," "at its core," "in today's world," "going forward."
 
 **Chatbot residue** (any one of these is close to proof; always remove)
 - "Certainly!", "Great question," "I hope this helps," "Let me know if you'd like…," "Feel free to," "Happy to help."
@@ -51,9 +69,10 @@ Check every one. They cluster; one hit is style, three is a diagnosis.
 - Placeholders left in: "[Your Name]," "[insert date]," "Company X."
 
 **Vocabulary**
-- AI-era words (kill on sight): delve, tapestry, robust, seamless, leverage (as a verb), streamline, underscore, pivotal, crucial, foster, boast, comprehensive, journey, landscape, empower, elevate, meticulous, adept, realm, swift, garner, showcase, testament, intricate, "the shift we're seeing". Newer models favor: enhance, align with, highlighting, showcasing, emphasizing, multifaceted, nuanced, holistic, prioritize, navigate (figurative), ever-evolving. The list goes stale; one word is noise, a cluster is a tell.
+- AI-era words (kill on sight): delve, tapestry, robust, seamless, leverage (as a verb), streamline, underscore, pivotal, crucial, foster, boast, comprehensive, journey, landscape, empower, elevate, meticulous, adept, realm, swift, garner, showcase, testament, intricate, "the shift we're seeing", utilize, facilitate, paramount, transformative, embark, supercharge, beacon, paradigm shift. Newer models favor: enhance, align with, highlighting, showcasing, emphasizing, multifaceted, nuanced, holistic, prioritize, navigate (figurative), ever-evolving. The list goes stale; one word is noise, a cluster is a tell.
 - Brochure tone: nestled, vibrant, rich (history, heritage), renowned, bustling, "in the heart of," "commitment to," "diverse array," world-class.
 - Register tics: small metaphor verbs and jargon nouns that are fine once and a tell on repeat: land, ship, surface (as a verb), unlock, unpack, double-click, lean into, crisp, tight, sharp, killer, gold, beat (for a segment), story (for an argument), moment, north star, "the ask". Detection is frequency, not presence: if a word does metaphor duty three or more times in a piece, replace most instances with the plain verb (arrives, finishes, shows, section, argument).
+- Often-empty adverbs: just, literally, honestly, simply, actually, truly, fundamentally. Fine when they carry emphasis or the writer's spoken rhythm; a tell when they pile up.
 - Stacked adjectives: "a powerful, flexible, intuitive tool." One adjective, or a fact instead.
 - Puffery instead of evidence: "significantly improves" with no number. Use the number or cut the claim.
 
@@ -135,7 +154,7 @@ Humanize pass:
 ```
 
 **Verify**
-- Run `python3 scripts/scan.py <file>` (path relative to this skill's directory; pass `-` to read stdin) before and after. It reports em dashes per 1,000 words, sentence-length spread, repeated sentence openers, and every pattern hit with a line number. Hits are prompts to look, not verdicts: the scanner can't tell a quoted example from a real tell.
+- Run `python3 scripts/scan.py <file>` (path relative to this skill's directory; pass `-` to read stdin) before and after. It reports em dashes per 1,000 words, sentence-length spread, repeated sentence openers, every pattern hit with a line number, and frequency flags for words that are only a tell on repeat (filler adverbs, register tics). Add `--json` for machine-readable output. For PRDs, specs and runbooks add `--doc`, which stops counting bold-label bullets and "Phase 1: ..." headers, since those are normal structure there. The first line is a length-adjusted summary: tells per 1,000 words against reference ranges (human writing: median 0, 90th percentile 4.5; AI: median 9.4), so long documents aren't judged by raw hit count. Hits are prompts to look, not verdicts: the scanner can't tell a quoted example from a real tell.
 - Targets: zero chatbot residue; zero em dashes in UI strings, rare and deliberate in prose; sentence-length spread (cv) above about 0.4; no repeated-opener warning (one word starting 15% or more of sentences).
 - Read it aloud. Anywhere you hear a drumbeat, break the rhythm.
 - Diff check: the humanized version should almost always be shorter. If it grew, you rewrote when you should have deleted (specifics are the exception: a number can add words).
