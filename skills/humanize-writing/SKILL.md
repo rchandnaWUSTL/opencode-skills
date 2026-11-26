@@ -62,6 +62,7 @@ Some others fired as often or more on human writing in that data, so treat a sin
 - Dramatic fragmentation: "We shipped it. And it worked. And nobody noticed." Use complete sentences.
 - Fake-profound kickers: a closing aphorism or metaphor that restates the point. Delete it and end on the last concrete sentence; don't polish it into a better kicker.
 - Empty phrases: "at the end of the day," "when it comes to," "at its core," "in today's world," "going forward."
+- Stock timeframes and amounts posing as specifics: "in an afternoon," "over a weekend," "in minutes," "overnight," "a fraction of the cost," "dozens of." If the real figure is known, use it ("took 3 hours"); if not, say "quickly" or "cheaply," or cut the claim.
 
 **Chatbot residue** (any one of these is close to proof; always remove)
 - "Certainly!", "Great question," "I hope this helps," "Let me know if you'd like…," "Feel free to," "Happy to help."
@@ -97,7 +98,7 @@ For each sentence that survives deletion, ask: could this sentence appear unchan
 - What actually happened: "the cache restore took longer than the install," not "performance issues arose"
 - The writer's real opinion, stated once without hedging
 
-**Never invent a specific.** Use facts already in the source, the codebase, or the conversation. If the fact isn't available, leave a marker for the user: `[NEEDS SPECIFIC: which customer?]`. If the sentence has no specific to give, delete it.
+**Never invent a specific.** An estimated duration or amount ("an afternoon," "a few bucks") counts as invented. Use facts already in the source, the codebase, or the conversation. If the fact isn't available, leave a marker for the user: `[NEEDS SPECIFIC: which customer?]`. If the sentence has no specific to give, delete it.
 
 ---
 
