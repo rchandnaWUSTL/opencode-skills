@@ -11,7 +11,7 @@ An opt-in product thinking framework. Interrogates whether a proposed solution i
 
 ## Invocation
 
-1. **Flag on any task**: `"Write a PRD for X --think"` or `"Write a PRD for X with thought partner"` -- runs first, suspends for approval, then downstream task continues
+1. **Flag on any task**: `"Write a PRD for X --think"`, `"Write a spec for X --think"`, or `"Write a PRD for X with thought partner"` -- runs first, suspends for approval, then downstream task continues
 2. **Standalone**: `"Think through whether we should build X"` or `"Run thought partner on X"`
 
 ---

@@ -9,6 +9,7 @@ A collection of [OpenCode](https://opencode.ai) skills for PMs and technical fol
 | [`terminal-demo`](./skills/terminal-demo/SKILL.md) | Create polished terminal/CLI demo recordings as mp4 or gif |
 | [`thought-partner`](./skills/thought-partner/SKILL.md) | Structured product thinking framework -- JTBD, friction diagnosis, SCAMPER -- before committing to a solution |
 | [`prd-generator`](./skills/prd-generator/SKILL.md) | Generate a Product Requirements Document from customer evidence and context |
+| [`spec-generator`](./skills/spec-generator/SKILL.md) | Generate a one-page V1 spec (mini-PRD) -- overview, personas, requirements flow, scope, considerations -- without needing customer evidence |
 | [`prfaq-generator`](./skills/prfaq-generator/SKILL.md) | Generate a working-backwards PRFAQ -- press release plus external and internal FAQs -- from a PRD or raw evidence |
 | [`create-presentation`](./skills/create-presentation/SKILL.md) | Build a HashiCorp internal presentation deck (pptx) from scratch using python-pptx, in the dark Helios style, with a reusable layout kit |
 | [`humanize-writing`](./skills/humanize-writing/SKILL.md) | Remove AI-writing tells from prose and UI copy so text reads like a person wrote it |
