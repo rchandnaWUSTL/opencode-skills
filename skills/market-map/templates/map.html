@@ -1,0 +1,77 @@
+<!doctype html>
+<!--
+  VC-style layered market map. Edit only the THEME vars and the DATA block.
+  Render: scripts/render.sh map.html map.png 1600 <height>. Raise height until the footer shows in full.
+  Company entry: [name, logoFile, parentTag|null, isSubject]
+  Optional per-cell: flex (relative width). Optional per-logo dark tile: add the file to DARK_LOGOS.
+-->
+<html><head><meta charset="utf-8">
+<style>
+  :root {
+    --bg: #232222;        /* page + cell background (set from the subject's brand) */
+    --accent: #3D5FCF;    /* subject brand primary: title pill / highlight border */
+    --accent-2: #6390EA;  /* subtitle + glow */
+    --tag: #E5993E;       /* parent-company tag */
+    --muted: #9a948f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; background: var(--bg); }
+  body { padding: 64px 64px 44px; font-family: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif; color: #fff; }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 40px; }
+  h1 { font-size: 74px; font-weight: 700; letter-spacing: -2.5px; line-height: 1; }
+  .sub { color: var(--accent-2); font-size: 38px; font-weight: 400; letter-spacing: -0.8px; margin-top: 14px; }
+  .mark { text-align: right; font-family: Menlo, monospace; font-size: 15px; letter-spacing: 2px; color: var(--muted); line-height: 1.7; padding-top: 10px; }
+  .band { padding: 0 14px 14px; margin-bottom: 14px; }
+  .bandtitle { padding: 14px 0 12px; font-size: 27px; font-weight: 600; letter-spacing: -0.4px; }
+  .cells { display: flex; gap: 14px; }
+  .cell { background: var(--bg); padding: 16px 18px 22px; flex: 1; }
+  .cell h3 { font-family: Menlo, monospace; font-weight: 400; font-size: 15px; letter-spacing: 3px; text-align: center; text-transform: uppercase; margin-bottom: 20px; color: #eee; }
+  .logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 30px; }
+  .co { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 600; letter-spacing: -0.3px; white-space: nowrap; }
+  .co img { width: 34px; height: 34px; background: #fff; border-radius: 7px; padding: 4px; object-fit: contain; }
+  .co img.dark { background: #000; }
+  .co small { font-family: Menlo, monospace; font-size: 11px; letter-spacing: 1px; font-weight: 400; color: var(--bg); background: var(--tag); padding: 2px 6px; border-radius: 3px; text-transform: uppercase; }
+  .subject { border: 3px solid var(--accent-2); border-radius: 10px; padding: 8px 14px; box-shadow: 0 0 26px color-mix(in srgb, var(--accent-2) 55%, transparent); }
+  .foot { display: flex; justify-content: flex-end; gap: 10px; align-items: center; margin-top: 22px; font-family: Menlo, monospace; font-size: 14px; letter-spacing: 1.5px; color: var(--muted); }
+  .foot i { background: var(--tag); display: inline-block; width: 18px; height: 12px; border-radius: 2px; }
+</style></head>
+<body>
+<div class="head">
+  <div>
+    <h1 id="title"></h1>
+    <div class="sub" id="sub"></div>
+  </div>
+  <div class="mark" id="mark"></div>
+</div>
+<div id="bands"></div>
+<div class="foot"><i></i> PARENT COMPANY · NON-EXHAUSTIVE</div>
+<script>
+/* ===== DATA ===== */
+const TITLE = "The <Market> Stack";                         // names the market, not the subject
+const SUB = "Every layer between <buyer> and <thing>";    // one plain line on what the map covers
+const MARK = "MARKET MAP<br>MON YYYY";
+const LOGO_DIR = "logos/";
+const DARK_LOGOS = [];                                       // white-on-transparent logos
+const bands = [
+  { title: "Layer name", color: "#B5533C", cells: [
+    { h: "Sub-category", flex: 1, cos: [
+      ["Company", "company.com.png"], ["Acquired Co", "acq.com.png", "Parent"] ] } ] },
+  { title: "Subject's layer", color: "#3D5FCF", cells: [
+    { h: "Sub-category", flex: 1, cos: [
+      ["Subject", "subject.png", null, true], ["Rival", "rival.com.png"] ] } ] },
+];
+/* ===== END DATA ===== */
+document.getElementById("title").textContent = TITLE;
+document.getElementById("sub").textContent = SUB;
+document.getElementById("mark").innerHTML = MARK;
+document.getElementById("bands").innerHTML = bands.map(b => `
+ <div class="band" style="background:${b.color}">
+  <div class="bandtitle">${b.title}</div>
+  <div class="cells">${b.cells.map(c => `
+    <div class="cell" style="flex:${c.flex || 1}"><h3>${c.h}</h3><div class="logos">${c.cos.map(([n, f, own, subj]) => `
+      <div class="co ${subj ? "subject" : ""}"><img class="${DARK_LOGOS.includes(f) ? "dark" : ""}" src="${LOGO_DIR}${f}">${n}${own ? `<small>${own}</small>` : ""}</div>`).join("")}
+    </div></div>`).join("")}
+  </div></div>`).join("");
+</script>
+</body>
+</html>
