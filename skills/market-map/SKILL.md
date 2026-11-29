@@ -85,7 +85,7 @@ Copy `templates/map.html` next to a `logos/` folder and edit only the THEME vars
 scripts/render.sh map.html map.png 1600 1570
 ```
 
-Chrome may exit with code 2 after writing the file, so trust the `ls` line. Open the PNG and check:
+`render.sh` uses the system WebKit (a small Swift renderer it compiles and caches on first run), so no browser app opens. Open the PNG and check:
 - The footer shows in full. Wrapped parent tags push it down, so raise the height.
 - No logo is blank or wrong, and no name or tag is clipped or awkwardly wrapped.
 - Dense cells hold up when cropped and zoomed. Check this before calling it done.
@@ -101,7 +101,7 @@ If most of the subject's real competition sits in its own band, offer a second m
 ### 10. Deliver
 
 - Save PNGs to `~/Downloads/<subject>-visuals/`, numbered in reading order (`1-market-map.png`, `2-<segment>-map.png`).
-- For several visuals, make one PDF. Build an HTML doc with one section per visual. Give each section a named `@page` sized to that visual's aspect ratio (`@page sq { size: 12in 11.8in }` with `section.sq { page: sq }`), then print it with `scripts/to_pdf.sh doc.html out.pdf`. Check every page.
+- For several visuals, make one PDF from the rendered PNGs: `scripts/to_pdf.sh out.pdf 1-market-map.png 2-<segment>-map.png`. Each page is sized to its image. Check every page.
 - Reply in a few lines: where the files are, what's on them, and what was verified and how.
 
 ## Companion visuals (often requested with a map)
