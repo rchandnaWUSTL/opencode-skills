@@ -1,6 +1,6 @@
 ---
 name: create-presentation
-description: Build a HashiCorp internal presentation (pptx) from scratch using python-pptx, in the dark Helios style by default (Terraform purple, HashiCorp Sans, product-color accents). Use when asked to create a deck, build slides, or make a presentation. Supports "--think" flag to run thought-partner first.
+description: Build an editable HashiCorp presentation (pptx) with python-pptx, an accessible Helios-inspired visual system, and a reproducible build script. Use when asked to create a deck, build slides, or make a presentation. Supports "--think" to run thought-partner first.
 ---
 
 # Skill: Create Presentation
@@ -17,23 +17,26 @@ Build a reproducible HashiCorp internal presentation using python-pptx.
 - **Evidence**: Case studies, win stories, demo footage, customer names -- paste or reference files
 - **Organizer context** (optional): What the session organizer specifically wants covered; what has already been shared with the audience beforehand
 
-If audience or slot is unknown, ask before proceeding.
+Use context already supplied. A Slack or self-guided deck is asynchronous, so no live slot is needed. Ask only for information essential to a useful result; otherwise state reasonable assumptions and proceed.
 
 ---
 
 ## Workflow
 
-1. Clarify audience, slot length, and organizer context
-2. Propose a slide outline following the canonical structure below -- get approval before building
-3. Write `build_deck.py` using python-pptx, saved alongside the output
-4. Run it to produce the `.pptx`
-5. Report the output path and any manual steps (e.g. logo swap, demo embed)
+1. Establish the audience, intended action, distribution, and evidence from the request. Clarify only consequential gaps.
+2. Start with a concrete reason to care and a clear promise. Build the narrative to deliver that promise, with a specific example or evidence where available. Do not invent proof, numbers, or customer stories.
+3. For a live presentation, get outline approval when helpful; for a requested finished first draft or an asynchronous deck, build directly unless the user asks for an outline first.
+4. Write `build_deck.py` using python-pptx and the Helios editorial kit below, saved alongside the output. Build the `.pptx`.
+5. Render and inspect every slide at full size and at the expected viewing size. Review the hook, readability, accuracy, links, and application-specific behavior; revise before delivery.
+6. Report the output path, substitutions and unresolved checks.
 
 ---
 
-## Canonical Slide Structure
+## Story structure
 
-Follow this order:
+Adapt the structure to the purpose, not the other way around. For a short self-contained deck, open with the audience's payoff, show a concrete example and a practical workflow, address the most important concerns, and finish with one clear action. Create genuine curiosity without withholding the answer or exaggerating. Keep the deck concise and let each slide add something new.
+
+For longer live product or customer presentations, the following is an optional menu, not a required sequence. Include only items for which evidence exists:
 
 1. **Title** -- topic + one-line frame
 2. **Opportunity / Problem** -- the customer problem they actually feel
@@ -54,7 +57,7 @@ For a 20 min slot: ~10 min content, ~10 min discussion. Don't fill every minute.
 
 ## Slide Content Rules
 
-- Minimal text -- short phrases, not sentences
+- Use concise, self-contained copy. An asynchronous deck may need short sentences and on-slide context because there is no presenter.
 - **No bullet wrapping** -- every bullet must fit one line. Rewrite if it wraps.
 - Statement slides (full-bleed, large type) for key insights
 - Two-column layout for genuine comparisons only
@@ -77,7 +80,7 @@ For a 20 min slot: ~10 min content, ~10 min discussion. Don't fill every minute.
 - Avoid internal jargon the audience won't recognize
 - Consistent POV per slide -- don't mix "we did X" and "they did Y"
 - Closing slide: empower the audience to act, don't offer to do it for them
-- End with a question that opens discussion naturally
+- For discussion decks, end with a useful question. For self-serve decks, end with the action and resources needed to get started.
 
 ---
 
@@ -105,9 +108,21 @@ Use only when the user asks for the classic dark deck. The default is the Helios
 
 ---
 
-## Helios style (default look for decks)
+## Helios-inspired editorial style (default)
 
-Use this unless the user asks for another style. **Assume no local files.** Do not require a logo, photos, fonts, templates or any file on disk. Use what the user supplies, fall back to drawn or default equivalents when they supply nothing, and tell the user in chat what you substituted.
+Use `reference/editorial_helios.py` for an editable, self-contained HashiCorp-flavored slide design. It adapts HDS's Carbon g100 neutrals (`#161616`, `#262626`, `#F4F4F4`) and highlight purple (`#BE95FF`) to presentation scale. This is a presentation interpretation, not an official HDS template. The official HDS also retains classic light Helios and other Carbon modes; follow the user's stated preference instead of treating dark as the only Helios appearance. References: https://helios.hashicorp.design/foundations/colors and https://helios.hashicorp.design/foundations/typography.
+
+- Make important text readable at the actual viewing size, not merely at full resolution. Aim for 24pt or larger for core slide text; if small code or labels are unavoidable, test their readability at the intended size. Keep contrast high and verify color pairs; HDS and WCAG guidance use 4.5:1 for normal text and 3:1 for large text as web benchmarks.
+- Give each slide a clear focal point and a distinct job. Use size, contrast, and meaningful grouping to guide attention. Avoid visual monotony, tiny slide-within-slide screenshots, token accent stripes, crowded cards, and decorative elements that do not help comprehension.
+- When showing a product or interface mockup, use appropriate Helios UI surfaces, foregrounds, borders, and typography, rather than only the deck's dark presentation palette. Make the example directly advance the story and label invented interfaces or data as illustrative. Native shapes should remain editable.
+- The kit includes a genuine HashiCorp on-dark logo from the public HashiCorp marketing-logo package; see `reference/assets/README.md` for source and license. Use it for HashiCorp internal decks as appropriate. For product-specific decks, use the correct official product lockup if supplied. Do not combine a Terraform mark with a makeshift HashiCorp wordmark or imply a generic topic is Terraform-specific. Follow applicable brand and trademark guidance.
+- Favor portable fonts such as Arial and Courier New unless the user supplies brand fonts. Fonts are not embedded, so any custom fonts must be installed wherever the deck opens.
+- For a deck read in Slack or Keynote, include necessary context on the slide, and test at the actual preview scale. Avoid stacking multiple clickable shapes or text over the same button: Keynote can show overlapping blue link indicators in editing view. If the editor cannot be inspected, say so; use a clear copyable URL instead when that tradeoff is acceptable.
+- The first slide should answer why the audience should care. Deliver the promise quickly with real examples, then vary the substance and layout while progressing toward a usable payoff. Apply the clarity of good hooks, not clickbait, invented metrics, or attention tactics that obscure the message.
+
+## Helios legacy style (optional)
+
+Use the original look below when specifically requested, or adapt its layouts when useful. **Assume no local files.** Do not require a logo, photos, fonts, templates or any file on disk. Use what the user supplies, fall back to drawn or default equivalents when they supply nothing, and tell the user in chat what you substituted.
 
 A self-contained kit lives in `reference/` (needs only python-pptx and Pillow):
 
@@ -137,11 +152,11 @@ A self-contained kit lives in `reference/` (needs only python-pptx and Pillow):
 ### Do not do
 
 - Never put the name, logo, or mark of an inspiration site (Vercel, A24, Teenage Engineering, etc.) on a slide
-- No footers, footnotes, caveats, or sources on slides. The slides are presented to an audience. Put caveats, sources and "what I could not verify" in chat, and sources in the sidecar notes file.
+- For live decks, keep sources and detailed caveats in notes when appropriate. For asynchronous decks, put essential qualifications, sources, and next-step links where readers can see them without a narrator.
 - No audience labels on the title slide ("for engineering and design")
 - No combined sentences on one line. Split into separate lines and give the first line the accent colour.
 - No jargon on slides for a mixed audience (engineering plus design): replace internal service or library names, error-tracker names, spec terms and ticket slang with plain outcomes ("slow database query", not "un-indexed column")
-- No wrapped bullets. Shorten the text, or shrink the font (12pt when there are 4 cards).
+- Do not shrink essential text to fit. Shorten the copy, enlarge the container, or split the content across slides.
 
 ### Deck skeleton for team and quarterly decks
 
@@ -157,7 +172,7 @@ A self-contained kit lives in `reference/` (needs only python-pptx and Pillow):
 ### Build and delivery rules (PowerPoint by default, Keynote supported)
 
 - Default target is PowerPoint. The same `.pptx` also opens in Keynote. If the user says they use Keynote, say nothing more is needed except the notes and font points below.
-- Build with `python-pptx` via `reference/helios_kit.py`; keep the build script next to the output
+- Build with `python-pptx` via `reference/editorial_helios.py` by default, or `reference/helios_kit.py` for the legacy style; keep the build script next to the output.
 - Speaker notes go to a sidecar `<deck>-notes.md` by default (the kit does this). Keynote rejects the notes python-pptx writes into a pptx. Only embed notes in the pptx (`embed_notes=True`) when the user wants real PowerPoint speaker notes and does not use Keynote.
 - The kit rewrites theme and master fonts so no Calibri, Arial or Helvetica remains except as the stated fallback. Check with `unzip -p deck.pptx 'ppt/slides/*.xml' 'ppt/theme/*.xml' | grep -o 'typeface="[^"]*"' | sort | uniq -c`.
 - After installing fonts, fully quit and relaunch PowerPoint or Keynote
@@ -183,6 +198,5 @@ A self-contained kit lives in `reference/` (needs only python-pptx and Pillow):
 
 - Build with `python-pptx`; save `build_deck.py` alongside the output
 - Prefer `.pptx` over Google Slides for HashiCorp internal -- dark theme renders better
-- Talk to the user in chat about caveats and gaps. Slides carry only what is presented.
-- Check with the session organizer on specific asks before finalizing structure
-- Ask what was already shared with the audience so framing aligns
+- Put essential caveats and context on asynchronous slides; disclose remaining gaps in chat.
+- Use any organizer context already given. Ask follow-up questions only when needed to avoid a consequential assumption.
