@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>BOOK TITLE: a picture book about TOPIC</title>
+<style>
+@page{size:11in 8.5in;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;font-family:"Chalkboard SE","Comic Sans MS","Marker Felt",sans-serif;color:#2b2b2b}
+.page{width:100vw;height:100vh;display:none;flex-direction:column;align-items:center;justify-content:center;padding:3vh 5vw;gap:2vh}
+.page.on{display:flex}
+.page svg{width:min(88vw,110vh);height:56vh}
+.page p{font-size:clamp(18px,2.4vw,32px);line-height:1.35;text-align:center;max-width:1100px;margin:0}
+.page h1{font-size:clamp(36px,6vw,80px);margin:0;color:#e2531c}
+.page h2{font-size:clamp(26px,3.4vw,44px);margin:0;color:#2f6db5}
+.tag{font-size:clamp(14px,1.5vw,20px);letter-spacing:.12em;text-transform:uppercase;color:#e2531c;font-weight:bold}
+.part svg{height:44vh}
+.dict{display:grid;grid-template-columns:1fr 1fr;gap:2.2vh 3vw;max-width:1200px;width:92vw}
+.dict div{display:flex;gap:1.2vw;align-items:center}
+.dict svg{width:clamp(70px,9vw,120px)!important;height:clamp(70px,9vw,120px)!important;flex:none}
+.dict b{display:block;font-size:clamp(18px,2.2vw,30px);color:#e2531c}
+.dict i{display:block;font-style:normal;font-size:clamp(16px,1.9vw,26px);color:#2f6db5;font-weight:bold}
+.dict p{text-align:left!important}
+.dict span{display:block;line-height:1.3;font-size:clamp(14px,1.5vw,21px);color:#444}
+@media print{.dict b{font-size:22px}.dict i{font-size:19px}.dict p{text-align:left!important}
+.dict span{font-size:15px}.dict svg{width:90px!important;height:90px!important}}
+.small{font-size:clamp(14px,1.5vw,20px)!important;color:#777}
+#nav{position:fixed;bottom:12px;right:18px;font-size:16px;color:#aaa}
+@media print{.page{display:flex!important;width:11in;height:8.5in;page-break-after:always}.page svg{width:9.6in;height:4.9in}#nav{display:none}
+.page p{font-size:19px}.page h1{font-size:60px}.page h2{font-size:30px}.small{font-size:12px!important}}
+body.blocky{font-family:"Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif;background:#eaf6ff}
+body.blocky .page h1{color:#1d1d1f;text-shadow:3px 3px 0 #ffd23a}
+body.blocky .page h2,body.blocky .dict i{color:#2f6db5}
+.note{position:absolute;bottom:2vh;left:5vw;font-size:clamp(11px,1.1vw,15px);color:#999}
+@media print{.page{position:relative}.note{font-size:11px}}
+</style></head><body class="painted">
+<!-- ART:START painted-paper (swap with scripts/set_style.py) -->
+<!-- Painted-paper art kit (from the robos-notebook / hyok / agents books). Every shape uses the paper filter #p. Ids match blocky.svg. -->
+<svg width="0" height="0" style="position:absolute"><defs>
+<filter id="p" x="-10%" y="-10%" width="120%" height="120%">
+ <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="3" result="n"/>
+ <feDisplacementMap in="SourceGraphic" in2="n" scale="9" result="d"/>
+ <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="8" result="g"/>
+ <feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.1 1.05" result="gm"/>
+ <feComposite in="gm" in2="d" operator="in" result="tex"/>
+ <feBlend in="d" in2="tex" mode="multiply"/>
+</filter>
+<g id="builder" filter="url(#p)">
+ <ellipse cx="0" cy="40" rx="48" ry="55" fill="#f08a24" opacity=".95"/>
+ <ellipse cx="0" cy="55" rx="30" ry="34" fill="#f7c64a" opacity=".9"/>
+ <circle cx="0" cy="-22" r="36" fill="#f39a33"/>
+ <circle cx="-13" cy="-26" r="5" fill="#2b2b2b"/><circle cx="13" cy="-26" r="5" fill="#2b2b2b"/>
+ <ellipse cx="0" cy="-12" rx="9" ry="6" fill="#7a3b1a"/>
+ <path d="M-38,-40 Q0,-85 38,-40 Z" fill="#2f6db5"/><rect x="-44" y="-44" width="88" height="10" rx="5" fill="#244f8a"/>
+ <ellipse cx="0" cy="98" rx="30" ry="10" fill="#8a4b22"/>
+</g>
+<g id="book" filter="url(#p)"><rect x="-26" y="-34" width="52" height="68" rx="5" fill="#d9302c"/><rect x="-18" y="-24" width="36" height="6" fill="#f6b0a8"/><rect x="-18" y="-12" width="26" height="6" fill="#f6b0a8"/></g>
+<g id="workshop" filter="url(#p)">
+ <rect x="-30" y="-215" width="60" height="45" fill="#8a8f99"/><rect x="-22" y="-240" width="12" height="30" fill="#6b707a"/>
+ <polygon points="-160,-60 -120,-140 0,-175 120,-140 160,-60" fill="#b8382f"/>
+ <rect x="-150" y="-60" width="300" height="170" fill="#e2533f"/>
+ <polygon points="-150,-60 0,-150 150,-60" fill="#f08a6e" opacity=".55"/>
+ <rect x="-65" y="5" width="130" height="105" fill="#fff1d6"/>
+ <rect x="-65" y="25" width="130" height="7" fill="#e7c28a"/><rect x="-65" y="50" width="130" height="7" fill="#e7c28a"/><rect x="-65" y="75" width="130" height="7" fill="#e7c28a"/>
+ <rect x="-130" y="-30" width="45" height="40" fill="#fff4a8"/><rect x="-110" y="-30" width="5" height="40" fill="#e2533f"/>
+ <rect x="85" y="-30" width="45" height="40" fill="#fff4a8"/>
+ <circle cx="0" cy="-90" r="18" fill="#fff4a8"/>
+ <rect x="-175" y="105" width="350" height="16" fill="#8a4b22"/>
+</g>
+<g id="box" filter="url(#p)"><rect x="-70" y="-40" width="140" height="90" rx="8" fill="#2f6db5"/><path d="M-70,-40 q70,-55 140,0 z" fill="#4a8ad6"/><circle cx="0" cy="0" r="14" fill="#f2c230"/><rect x="-4" y="0" width="8" height="18" fill="#9a7210"/></g>
+<g id="key" filter="url(#p)"><circle cx="0" cy="0" r="16" fill="#f2c230"/><circle cx="0" cy="0" r="6" fill="#fff"/><rect x="14" y="-5" width="50" height="10" fill="#f2c230"/><rect x="50" y="5" width="8" height="12" fill="#f2c230"/><rect x="38" y="5" width="8" height="9" fill="#f2c230"/></g>
+<g id="receipt" filter="url(#p)"><path d="M-30,-45 h60 v80 l-10,8 -10,-8 -10,8 -10,-8 -10,8 -10,-8z" fill="#fffbe8" stroke="#e7d9a8" stroke-width="3"/><rect x="-20" y="-32" width="40" height="5" fill="#d6c98f"/><rect x="-20" y="-20" width="30" height="5" fill="#d6c98f"/><circle cx="8" cy="15" r="15" fill="#c4262a"/><circle cx="8" cy="15" r="7" fill="#e65b4f"/></g>
+<g id="sun" filter="url(#p)"><circle r="45" fill="#ffd23a"/><circle r="30" fill="#ffb52e"/></g>
+<g id="cloud" filter="url(#p)"><ellipse cx="0" cy="0" rx="80" ry="35" fill="#8f9aa6"/><ellipse cx="-40" cy="-15" rx="40" ry="30" fill="#a8b2bc"/><ellipse cx="35" cy="-20" rx="45" ry="32" fill="#7c8793"/></g>
+<g id="grass" filter="url(#p)"><path d="M-520,0 q130,-40 260,0 t260,0 t260,0 t260,0 v40 h-1040z" fill="#7cc35a"/><path d="M-520,15 q130,-25 260,0 t260,0 t260,0 t260,0 v30 h-1040z" fill="#4fa046"/></g>
+<g id="crane" filter="url(#p)"><rect x="-10" y="-200" width="20" height="200" fill="#f2c230"/><rect x="-10" y="-200" width="170" height="16" fill="#f2c230"/><rect x="-60" y="-200" width="50" height="16" fill="#f2c230"/><rect x="-70" y="-190" width="30" height="30" fill="#555"/><rect x="146" y="-184" width="4" height="70" fill="#444"/><rect x="128" y="-114" width="40" height="34" fill="#3fa7d6"/><rect x="-40" y="0" width="80" height="18" fill="#c98b4a"/></g>
+<g id="rulebook" filter="url(#p)"><rect x="-30" y="-38" width="60" height="76" rx="5" fill="#39a35a"/><rect x="-22" y="-38" width="6" height="76" fill="#24733d"/><circle cx="6" cy="-6" r="12" fill="#fff4a8"/><path d="M0,-6 l5,6 l10,-12" stroke="#24733d" stroke-width="4" fill="none"/></g>
+<g id="clipboard" filter="url(#p)"><rect x="-30" y="-40" width="60" height="80" rx="5" fill="#c98b4a"/><rect x="-22" y="-28" width="44" height="62" fill="#fffbe8"/><rect x="-12" y="-46" width="24" height="12" rx="3" fill="#777"/><circle cx="-12" cy="-14" r="5" fill="#e94b3c"/><rect x="-3" y="-17" width="20" height="5" fill="#d6c98f"/><circle cx="-12" cy="4" r="5" fill="#3fa7d6"/><rect x="-3" y="1" width="20" height="5" fill="#d6c98f"/><circle cx="-12" cy="22" r="5" fill="#59c36a"/><rect x="-3" y="19" width="20" height="5" fill="#d6c98f"/></g>
+<g id="badges" filter="url(#p)"><circle cx="-22" cy="0" r="20" fill="#e94b3c"/><circle cx="22" cy="0" r="20" fill="#b06ad9"/><path d="M-30,0 l6,7 l12,-14" stroke="#fff" stroke-width="5" fill="none"/><path d="M14,0 l6,7 l12,-14" stroke="#fff" stroke-width="5" fill="none"/></g>
+<g id="cupboard" filter="url(#p)"><rect x="-45" y="-60" width="90" height="120" rx="6" fill="#a0612f"/><rect x="-38" y="-52" width="36" height="104" fill="#c98b4a"/><rect x="2" y="-52" width="36" height="104" fill="#c98b4a"/><circle cx="-8" cy="0" r="4" fill="#f2c230"/><circle cx="8" cy="0" r="4" fill="#f2c230"/><rect x="-12" y="-20" width="24" height="18" rx="3" fill="#555"/></g>
+<g id="bridge" filter="url(#p)"><rect x="-170" y="0" width="140" height="18" fill="#c98b4a" transform="rotate(8 -30 0)"/><rect x="30" y="0" width="140" height="18" fill="#c98b4a" transform="rotate(-8 30 0)"/><rect x="-170" y="18" width="16" height="70" fill="#8a4b22"/><rect x="154" y="18" width="16" height="70" fill="#8a4b22"/><path d="M-200,95 q100,-25 200,0 t200,0 v30 h-400z" fill="#5fb7e8"/></g>
+<g id="fence" filter="url(#p)"><rect x="-260" y="-10" width="520" height="12" fill="#e7c28a"/><rect x="-260" y="25" width="520" height="12" fill="#e7c28a"/><rect x="-250" y="-40" width="18" height="100" fill="#f0d29e"/><rect x="-120" y="-40" width="18" height="100" fill="#f0d29e"/><rect x="100" y="-40" width="18" height="100" fill="#f0d29e"/><rect x="232" y="-40" width="18" height="100" fill="#f0d29e"/></g>
+<g id="tree" filter="url(#p)"><rect x="-10" y="0" width="20" height="70" fill="#8a4b22"/><circle cx="0" cy="-20" r="50" fill="#4fa046"/><circle cx="-25" cy="5" r="30" fill="#7cc35a"/></g>
+<g id="plan" filter="url(#p)"><rect x="-45" y="-32" width="90" height="64" rx="4" fill="#3f7fd0"/><rect x="-32" y="-18" width="30" height="30" fill="none" stroke="#dbeaff" stroke-width="4"/><path d="M8,12 v-26 h24 v26" fill="none" stroke="#dbeaff" stroke-width="4"/><path d="M-36,22 h72" stroke="#dbeaff" stroke-width="3" stroke-dasharray="6 5"/></g>
+<g id="copier" filter="url(#p)"><rect x="-55" y="-35" width="110" height="70" rx="8" fill="#9bd3c4"/><rect x="-40" y="-25" width="80" height="14" fill="#3e8f7d"/><circle cx="35" cy="15" r="8" fill="#f39a33"/></g>
+<g id="smoke" filter="url(#p)"><ellipse cx="0" cy="0" rx="34" ry="12" fill="#f4f4f4" stroke="#ccc" stroke-width="3"/><circle cx="18" cy="-2" r="5" fill="#39b54a"/></g>
+<g id="town" filter="url(#p)"><rect x="-80" y="-60" width="50" height="60" fill="#e94b3c"/><rect x="-25" y="-40" width="45" height="40" fill="#3fa7d6"/><rect x="25" y="-90" width="45" height="90" fill="#59c36a"/><polygon points="25,-90 47,-125 70,-90" fill="#e2531c"/></g>
+<g id="bridgeok" filter="url(#p)"><rect x="-170" y="0" width="340" height="18" fill="#c98b4a"/><rect x="-170" y="18" width="16" height="70" fill="#8a4b22"/><rect x="154" y="18" width="16" height="70" fill="#8a4b22"/><path d="M-200,95 q100,-25 200,0 t200,0 v30 h-400z" fill="#5fb7e8"/></g>
+<g id="rain" filter="url(#p)"><path d="M-40,20 l-10,30 M0,25 l-10,30 M40,20 l-10,30 M-20,60 l-10,30 M20,60 l-10,30" stroke="#5fb7e8" stroke-width="7" stroke-linecap="round"/><polygon points="5,15 -15,55 5,55 -10,95 30,45 10,45 25,15" fill="#ffd23a"/></g>
+<g id="check" filter="url(#p)"><path d="M-20,0 l15,15 l30,-35" stroke="#39a35a" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="cross" filter="url(#p)"><path d="M-18,-18 l36,36 M18,-18 l-36,36" stroke="#c4262a" stroke-width="12" stroke-linecap="round"/></g>
+<g id="seal" filter="url(#p)"><circle r="22" fill="#c4262a"/><circle r="11" fill="#e65b4f"/><circle r="4" fill="#8f1a1d"/></g>
+<g id="lockbig" filter="url(#p)"><rect x="-22" y="-5" width="44" height="34" rx="6" fill="#555"/><path d="M-13,-5 v-12 a13,13 0 0 1 26,0 v12" fill="none" stroke="#555" stroke-width="7"/></g>
+<g id="clock" filter="url(#p)"><circle r="26" fill="#fff4a8" stroke="#c98b4a" stroke-width="5"/><path d="M0,0 v-16 M0,0 h12" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/></g>
+<g id="robo" filter="url(#p)">
+ <rect x="-4" y="-120" width="8" height="26" fill="#6b707a"/><circle cx="0" cy="-124" r="9" fill="#e94b3c"/>
+ <rect x="-44" y="-96" width="88" height="70" rx="14" fill="#9fb4c7"/>
+ <rect x="-34" y="-80" width="68" height="22" rx="10" fill="#2b3a4a"/>
+ <rect x="-14" y="-44" width="28" height="6" rx="3" fill="#2b3a4a"/>
+ <rect x="-52" y="-22" width="104" height="96" rx="16" fill="#7f97ad"/>
+ <circle cx="0" cy="20" r="16" fill="#f2c230"/>
+ <rect x="-76" y="-12" width="22" height="64" rx="10" fill="#9fb4c7"/><rect x="54" y="-12" width="22" height="64" rx="10" fill="#9fb4c7"/>
+ <rect x="-40" y="74" width="26" height="30" rx="6" fill="#5e7385"/><rect x="14" y="74" width="26" height="30" rx="6" fill="#5e7385"/>
+</g>
+<g id="mini" filter="url(#p)" transform="scale(.75)">
+ <rect x="-3" y="-92" width="6" height="18" fill="#c77b2a"/><circle cx="0" cy="-96" r="8" fill="#3fa7d6"/>
+ <circle cx="0" cy="-48" r="30" fill="#ffd23a"/><circle cx="-11" cy="-52" r="7" fill="#fff"/><circle cx="11" cy="-52" r="7" fill="#fff"/><circle cx="-11" cy="-52" r="3" fill="#2b2b2b"/><circle cx="11" cy="-52" r="3" fill="#2b2b2b"/>
+ <rect x="-34" y="-18" width="68" height="58" rx="18" fill="#f7b32b"/><circle cx="0" cy="10" r="10" fill="#3fa7d6"/>
+ <rect x="-50" y="-10" width="16" height="36" rx="8" fill="#ffd23a"/><rect x="34" y="-10" width="16" height="36" rx="8" fill="#ffd23a"/>
+ <circle cx="-16" cy="48" r="11" fill="#e2531c"/><circle cx="16" cy="48" r="11" fill="#e2531c"/>
+</g>
+<g id="helper" filter="url(#p)"><circle cx="0" cy="-40" r="26" fill="#f0c8a0"/><path d="M-28,-50 q28,-36 56,0 z" fill="#39a35a"/><rect x="-32" y="-14" width="64" height="80" rx="20" fill="#39a35a"/><rect x="-18" y="0" width="36" height="50" rx="6" fill="#bde3b0"/><circle cx="-9" cy="-40" r="3.5" fill="#2b2b2b"/><circle cx="9" cy="-40" r="3.5" fill="#2b2b2b"/></g>
+<g id="bookt"><use href="#book"/><g filter="url(#p)"><polygon points="-6,4 6,4 0,-8" fill="#59c36a"/><rect x="-8" y="4" width="16" height="10" fill="#3fa7d6"/><circle cx="17" cy="26" r="6" fill="#f2c230"/></g></g>
+<g id="pipes" filter="url(#p)">
+ <rect x="-460" y="0" width="920" height="150" fill="#a9754b"/><rect x="-460" y="0" width="920" height="20" fill="#7cc35a"/>
+ <path d="M-430,50 h260 v40 h200 M-420,120 h300 v-40 h150 M-60,45 h220 v60 h250 M60,130 h320 M150,45 v90 M-250,50 v80 M300,40 v60" fill="none" stroke="#c9d3dc" stroke-width="11"/>
+ <path d="M-400,75 h120 M-200,105 h90 M200,80 h120 M-20,125 h60" fill="none" stroke="#f2c230" stroke-width="5"/>
+</g>
+<g id="logbook" filter="url(#p)"><rect x="-36" y="-28" width="72" height="56" rx="4" fill="#8a4b22"/><rect x="-30" y="-22" width="60" height="44" fill="#fffbe8"/><rect x="-1" y="-22" width="2" height="44" fill="#c98b4a"/><rect x="-24" y="-12" width="18" height="4" fill="#c98b4a"/><rect x="-24" y="-2" width="18" height="4" fill="#c98b4a"/><rect x="6" y="-12" width="18" height="4" fill="#c98b4a"/><rect x="6" y="-2" width="14" height="4" fill="#c98b4a"/></g>
+<g id="home" filter="url(#p)"><rect x="-80" y="-50" width="160" height="110" fill="#f7b32b"/><polygon points="-100,-50 0,-120 100,-50" fill="#e2531c"/><rect x="-20" y="5" width="40" height="55" fill="#8a4b22"/><rect x="-62" y="-30" width="32" height="28" fill="#fff4a8"/><rect x="30" y="-30" width="32" height="28" fill="#fff4a8"/></g>
+<g id="tumble" filter="url(#p)"><rect x="-60" y="-30" width="50" height="30" fill="#e94b3c" transform="rotate(-25)"/><rect x="10" y="-60" width="50" height="30" fill="#3fa7d6" transform="rotate(30)"/><rect x="-20" y="-90" width="40" height="30" fill="#f7b32b" transform="rotate(10)"/><rect x="40" y="-10" width="40" height="28" fill="#59c36a" transform="rotate(-40)"/></g>
+<g id="codebook"><use href="#book"/><g filter="url(#p)"><path d="M-18,-4 q5,-8 10,0 t10,0 t10,0 M-18,8 q5,-8 10,0 t10,0 t10,0 M-18,20 q5,-8 10,0 t10,0" fill="none" stroke="#f6b0a8" stroke-width="3"/><rect x="6" y="14" width="24" height="18" rx="4" fill="#555"/><path d="M11,14 v-6 a7,7 0 0 1 14,0 v6" fill="none" stroke="#555" stroke-width="4"/></g></g>
+<g id="cleanbook" filter="url(#p)"><rect x="-26" y="-34" width="52" height="68" rx="5" fill="#fffbe8" stroke="#e7d9a8" stroke-width="3"/><rect x="-18" y="-24" width="36" height="5" fill="#d6c98f"/><rect x="-18" y="-12" width="22" height="8" fill="#2b2b2b"/><rect x="-18" y="2" width="30" height="5" fill="#d6c98f"/><rect x="-18" y="14" width="26" height="8" fill="#2b2b2b"/></g>
+<g id="keyhouse" filter="url(#p)"><rect x="-55" y="-40" width="110" height="90" rx="6" fill="#6b707a"/><polygon points="-65,-40 0,-85 65,-40" fill="#4a4f58"/><circle cx="0" cy="5" r="26" fill="#9aa1ab"/><circle cx="0" cy="5" r="18" fill="#c9d3dc"/><path d="M0,5 l12,-8 M0,5 l-12,-8 M0,5 v14" stroke="#555" stroke-width="4"/></g>
+<g id="peek" filter="url(#p)"><circle cx="-14" cy="0" r="12" fill="#fff" stroke="#2b2b2b" stroke-width="3"/><circle cx="14" cy="0" r="12" fill="#fff" stroke="#2b2b2b" stroke-width="3"/><circle cx="-12" cy="2" r="5" fill="#2b2b2b"/><circle cx="16" cy="2" r="5" fill="#2b2b2b"/></g>
+<g id="secret" filter="url(#p)"><rect x="-30" y="-20" width="60" height="40" rx="6" fill="#fff4a8" stroke="#c98b4a" stroke-width="3"/><text x="0" y="9" font-size="24" text-anchor="middle" fill="#c4262a" font-family="sans-serif">* * *</text></g>
+<g id="phone" filter="url(#p)"><rect x="-16" y="-28" width="32" height="56" rx="6" fill="#2b3a4a"/><rect x="-11" y="-20" width="22" height="34" fill="#9fd6f0"/><circle cy="20" r="3" fill="#fff"/></g>
+<g id="bubble" filter="url(#p)"><path d="M-90,-40 h180 a14,14 0 0 1 14,14 v42 a14,14 0 0 1 -14,14 h-120 l-25,22 l3,-22 h-38 a14,14 0 0 1 -14,-14 v-42 a14,14 0 0 1 14,-14z" fill="#fffbe8" stroke="#e7d9a8" stroke-width="3"/></g>
+<g id="arrowr" filter="url(#p)"><path d="M-60,0 h110" stroke="#f39a33" stroke-width="10" stroke-linecap="round"/><path d="M40,-20 l25,20 l-25,20" fill="none" stroke="#f39a33" stroke-width="10" stroke-linecap="round"/></g>
+<g id="gate" filter="url(#p)"><rect x="-8" y="-70" width="16" height="110" fill="#8a4b22"/><rect x="-60" y="-60" width="52" height="90" fill="#c98b4a"/><rect x="8" y="-60" width="52" height="90" fill="#c98b4a"/><rect x="-16" y="-20" width="32" height="24" rx="4" fill="#555"/><path d="M-9,-20 v-8 a9,9 0 0 1 18,0 v8" fill="none" stroke="#555" stroke-width="5"/></g>
+<g id="hidden" filter="url(#p)"><rect x="-50" y="-30" width="100" height="60" rx="8" fill="#6b707a"/><rect x="-38" y="-18" width="76" height="10" fill="#9fd6f0"/><rect x="-38" y="2" width="76" height="10" fill="#9fd6f0"/><circle cx="30" cy="22" r="4" fill="#59c36a"/></g>
+</defs></svg>
+<!-- ART:END -->
+<!-- Put book-specific shapes in this block so a style swap keeps them. -->
+<svg width="0" height="0" style="position:absolute"><defs>
+</defs></svg>
+
+<!-- COVER -->
+<section class="page"><svg viewBox="0 0 1000 560"><use href="#sun" x="880" y="80"/><g transform="translate(220 320) scale(.6)"><use href="#workshop"/></g><use href="#grass" x="500" y="470"/>
+<use href="#builder" x="520" y="360"/><use href="#robo" x="720" y="360"/><g transform="translate(830 300)"><use href="#book"/></g></svg>
+<h1>Robo's Notebook</h1><p class="small">A picture book about Terraform state · for grown-ups who like pictures</p></section>
+
+<!-- PART 1: how things work. Introduce every character before they act. -->
+<section class="page part"><svg viewBox="0 0 1000 400"><use href="#grass" x="500" y="340"/><use href="#builder" x="420" y="230"/><use href="#robo" x="580" y="240"/></svg>
+<div class="tag">Part 1</div><h1>How things work</h1></section>
+
+<section class="page"><svg viewBox="0 0 1000 560"><use href="#grass" x="500" y="470"/><g transform="translate(300 330) scale(.7)"><use href="#workshop"/></g><use href="#robo" x="700" y="350"/></svg>
+<div class="tag">Part 1 · How things work</div>
+<p>This is Robo.<br>Robo builds things in the Big Workshop.<br>Robo builds and builds, all day long.</p></section>
+
+<section class="page"><svg viewBox="0 0 1000 560"><use href="#grass" x="500" y="470"/><use href="#builder" x="380" y="350"/><g transform="translate(600 300) scale(1.3)"><use href="#plan"/></g></svg>
+<div class="tag">Part 1 · How things work</div>
+<p>This is Little Builder.<br>Little Builder draws the plans.<br>Robo builds what the plans say.</p></section>
+
+<section class="page"><svg viewBox="0 0 1000 560"><use href="#grass" x="500" y="470"/><use href="#robo" x="380" y="350"/><g transform="translate(560 300) scale(1.4)"><use href="#book"/></g><use href="#town" x="800" y="420"/></svg>
+<div class="tag">Part 1 · How things work</div>
+<p>But Robo cannot see.<br>So Robo keeps a notebook.<br>Every time Robo builds, Robo writes it down.</p></section>
+
+<section class="page"><svg viewBox="0 0 1000 560"><use href="#grass" x="500" y="470"/><use href="#robo" x="300" y="350"/><g transform="translate(450 260)"><use href="#book"/></g><g transform="translate(600 300)"><use href="#arrowr"/></g><use href="#town" x="820" y="420"/></svg>
+<div class="tag">Part 1 · How things work</div>
+<p>Before each new build, Robo reads the notebook.<br>Now Robo knows what is already there.<br>Read, then build. Read, then build.</p></section>
+
+<!-- PART 2: what went wrong. The problem comes before any solution. -->
+<section class="page part"><svg viewBox="0 0 1000 400"><use href="#grass" x="500" y="340"/><use href="#robo" x="500" y="240"/><g transform="translate(640 130)"><use href="#cloud"/></g></svg>
+<div class="tag">Part 2</div><h1>What went wrong</h1></section>
+
+<section class="page"><svg viewBox="0 0 1000 560"><g transform="translate(500 120)"><use href="#cloud"/></g><g transform="translate(500 230)"><use href="#rain"/></g><use href="#grass" x="500" y="470"/><g transform="translate(500 380) rotate(-20) scale(1.4)"><use href="#book"/></g></svg>
+<div class="tag">Part 2 · What went wrong</div>
+<p>Then one rainy day, the notebook got soaked.<br>Drip, drip, drip.<br>Every page was gone.</p></section>
+
+<!-- PART 3: the plan. Show how the fix gets there; nobody suddenly owns new things. -->
+<section class="page part"><svg viewBox="0 0 1000 400"><use href="#grass" x="500" y="340"/><use href="#builder" x="430" y="230"/><g transform="translate(600 260) scale(1.2)"><use href="#box"/></g></svg>
+<div class="tag">Part 3</div><h1>The plan</h1></section>
+
+<section class="page"><svg viewBox="0 0 1000 560"><use href="#grass" x="500" y="470"/><use href="#builder" x="260" y="350"/><g transform="translate(460 300)"><use href="#book"/></g><g transform="translate(600 300)"><use href="#arrowr"/></g><g transform="translate(800 380) scale(1.4)"><use href="#box"/></g></svg>
+<div class="tag">Part 3 · The plan</div>
+<p>Little Builder brought a locked box from home.<br>After every build, a copy of the notebook goes inside.<br>Only Little Builder has the key.</p></section>
+
+<!-- PART 4: replay the trouble with the plan in place, then a warm ending. -->
+<section class="page"><svg viewBox="0 0 1000 560"><g transform="translate(300 120)"><use href="#cloud"/></g><use href="#grass" x="500" y="470"/><g transform="translate(420 380) scale(1.3)"><use href="#box"/></g><g transform="translate(580 300)"><use href="#book"/></g><use href="#robo" x="760" y="350"/><g transform="translate(900 220)"><use href="#check"/></g></svg>
+<div class="tag">Part 4 · The next rainy day</div>
+<p>The next time it rained, Robo did not worry.<br>Little Builder opened the box.<br>The notebook was safe and dry.</p></section>
+
+<section class="page"><svg viewBox="0 0 1000 400"><use href="#sun" x="120" y="70"/><use href="#grass" x="500" y="350"/><use href="#builder" x="430" y="250"/><use href="#robo" x="600" y="250"/><g transform="translate(760 280)"><use href="#box"/></g></svg>
+<p>Read, then build. Copy, then rest.<br>Goodnight, Robo. Goodnight, notebook.</p></section>
+
+<!-- BACK MATTER: 2-4 picture-dictionary pages, each fits one screen. No questions page. -->
+<section class="page"><h2>Grown-up words</h2><div class="dict">
+<div><svg viewBox="-90 -150 180 260"><use href="#robo"/></svg><p><b>Robo</b><i>Terraform</i><span>Builds infrastructure from your configuration. It can't see what exists without its state.</span></p></div>
+<div><svg viewBox="-40 -45 80 90"><use href="#book"/></svg><p><b>The notebook</b><i>State file</i><span>Terraform's record of what it built. Read before every plan.</span></p></div>
+<div><svg viewBox="-55 -45 110 90"><use href="#plan"/></svg><p><b>The plans</b><i>Configuration</i><span>The .tf files describing what you want.</span></p></div>
+<div><svg viewBox="-80 -60 160 120"><use href="#box"/></svg><p><b>The locked box</b><i>Your own storage bucket</i><span>A state copy you control. (Example only: check the real feature's docs.)</span></p></div>
+</div></section>
+
+<div id="nav"></div>
+<script>
+const P=[...document.querySelectorAll('.page')];let i=0;
+function show(n){i=Math.max(0,Math.min(P.length-1,n));P.forEach((p,k)=>p.classList.toggle('on',k===i));document.getElementById('nav').textContent=(i+1)+' / '+P.length+'  ← →';}
+addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();show(i+1)}if(['ArrowLeft','PageUp'].includes(e.key))show(i-1)});
+addEventListener('click',e=>show(e.clientX>innerWidth/2?i+1:i-1));show(0);
+</script></body></html>
