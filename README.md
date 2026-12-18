@@ -15,6 +15,7 @@ A collection of [OpenCode](https://opencode.ai) skills for PMs and technical fol
 | [`humanize-writing`](./skills/humanize-writing/SKILL.md) | Remove AI-writing tells from prose and UI copy so text reads like a person wrote it |
 | [`learn-by-building`](./skills/learn-by-building/SKILL.md) | Turn "I want to learn X" into a lean project where the AI teaches and quizzes instead of doing the work, and scaffold a repo that runs each 30-minute session (includes `templates/` and `references/`, so install the whole folder) |
 | [`market-map`](./skills/market-map/SKILL.md) | Build a verified, VC-style market map PNG of any company's space: layered bands of logo tiles in the subject's brand colors, with a per-company M&A check (includes `scripts/` and `templates/`, so install the whole folder) |
+| [`launch-film`](./skills/launch-film/SKILL.md) | Render keynote-style 1080p/60fps launch films of product concepts frame by frame from HTML: realistic app shell, three captioned beats, eased camera, and a QA checklist (includes `engine/` and `references/`, so install the whole folder) |
 
 ---
 
@@ -38,6 +39,25 @@ Audience: [who]. Include [key points]. Make it editable, render it, and check ev
 The skill generates a PowerPoint and a reproducible Python build script. You provide the source material and review the facts and design before sharing. It requires Python, `python-pptx`, and Pillow; LibreOffice and Poppler enable slide rendering for visual review. HashiCorp Sans is optional and is not embedded in the presentation.
 
 To install manually, copy the **entire** [`skills/create-presentation`](./skills/create-presentation) directory, including `reference/`, into your agent's skills directory. Copying `SKILL.md` alone leaves out the layout kit. For OpenCode, use `~/.config/opencode/skills/create-presentation/` and start a new session.
+
+### Launch films
+
+Install the whole skill, including its render engine and QA references:
+
+```bash
+npx skills add rchandnaWUSTL/opencode-skills --skill launch-film --global
+```
+
+Then try:
+
+```text
+Use the launch-film skill to make a 30-second film of [feature] in [product].
+The customer problem is [scenario]. Match our real design system and nav.
+```
+
+It requires Python with [`uv`](https://docs.astral.sh/uv/), ffmpeg, and Google Chrome or Playwright's Chromium. Fonts and logos are not bundled: point the product file at your own font files and inline your official logo SVG.
+
+To install manually, copy the **entire** [`skills/launch-film`](./skills/launch-film) directory, including `engine/` and `references/`, into your agent's skills directory (for OpenCode, `~/.config/opencode/skills/launch-film/`).
 
 ### One skill at a time
 
