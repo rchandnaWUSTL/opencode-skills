@@ -16,6 +16,7 @@ A collection of [OpenCode](https://opencode.ai) skills for PMs and technical fol
 | [`learn-by-building`](./skills/learn-by-building/SKILL.md) | Turn "I want to learn X" into a lean project where the AI teaches and quizzes instead of doing the work, and scaffold a repo that runs each 30-minute session (includes `templates/` and `references/`, so install the whole folder) |
 | [`market-map`](./skills/market-map/SKILL.md) | Build a verified, VC-style market map PNG of any company's space: layered bands of logo tiles in the subject's brand colors, with a per-company M&A check (includes `scripts/` and `templates/`, so install the whole folder) |
 | [`launch-film`](./skills/launch-film/SKILL.md) | Render keynote-style 1080p/60fps launch films of product concepts frame by frame from HTML: realistic app shell, three captioned beats, eased camera, and a QA checklist (includes `engine/` and `references/`, so install the whole folder) |
+| [`picture-book-explainer`](./skills/picture-book-explainer/SKILL.md) | Turn a technical concept into a children's picture book (page-turn HTML, PDF, page PNGs) so you get the intuition before presenting it. Classic read-aloud voice by default, optional "In This Town" voice, painted-paper or blocky art (includes `template/`, `art/` and `scripts/`, so install the whole folder) |
 
 ---
 
@@ -58,6 +59,21 @@ The customer problem is [scenario]. Match our real design system and nav.
 It requires Python with [`uv`](https://docs.astral.sh/uv/), ffmpeg, and Google Chrome or Playwright's Chromium. Fonts and logos are not bundled: point the product file at your own font files and inline your official logo SVG.
 
 To install manually, copy the **entire** [`skills/launch-film`](./skills/launch-film) directory, including `engine/` and `references/`, into your agent's skills directory (for OpenCode, `~/.config/opencode/skills/launch-film/`).
+
+### Picture-book explainers
+
+```bash
+npx skills add rchandnaWUSTL/opencode-skills --skill picture-book-explainer --global
+```
+
+Then try:
+
+```text
+Use the picture-book-explainer skill to explain [feature] as a picture book.
+Here are the docs: [links]. I'm presenting it to [audience] next week.
+```
+
+It requires Python with [`uv`](https://docs.astral.sh/uv/) and Google Chrome or Playwright's Chromium for the headless render. To install manually, copy the **entire** [`skills/picture-book-explainer`](./skills/picture-book-explainer) directory into your agent's skills directory (for OpenCode, `~/.config/opencode/skills/picture-book-explainer/`).
 
 ### One skill at a time
 
